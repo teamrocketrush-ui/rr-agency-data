@@ -396,7 +396,7 @@ function switchMonth(val){
     set('mbPeak','—');set('mbPeakS','See monthly');
     set('impSub','All months combined — daily impressions');
     set('folSub','All months combined — follower growth');
-  const latestM=MONTHS[Object.keys(MONTHS)[0]];const tfA=latestM.totalFollowers;
+  const latestM=Object.values(MONTHS).reduce((a,b)=>Date.parse(b.followersAsOf)>Date.parse(a.followersAsOf)?b:a);const tfA=latestM.totalFollowers;
   set('hbNumber',tfA!=null?tfA.toLocaleString():'—');set('kpiFolTag',tfA!=null?`Total: ${tfA.toLocaleString()}`:'Total: —');set('followersAsOf',tfA!=null?latestM.followersAsOf:'—');
     IC.data.labels=combLabels;IC.data.datasets[0].data=combImp;IC.update();
     FC.data.labels=combLabels;FC.data.datasets[0].data=combFol;FC.update();
